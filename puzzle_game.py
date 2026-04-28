@@ -8,16 +8,69 @@
 """
 
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import messagebox, font
 import random
 import time
+import platform
+
+def get_chinese_font():
+    """获取系统中可用的中文字体"""
+    system = platform.system()
+    
+    # 不同系统的常用中文字体列表
+    font_candidates = {
+        'Windows': [
+            "Microsoft YaHei",  # 微软雅黑
+            "SimHei",            # 黑体
+            "KaiTi",             # 楷体
+            "FangSong",          # 仿宋
+            "NSimSun",           # 新宋体
+        ],
+        'Darwin': [  # macOS
+            "PingFang SC",       # 苹方
+            "Hiragino Sans GB",  # 冬青黑体
+            "STHeiti",           # 华文黑体
+            "Arial Unicode MS",
+        ],
+        'Linux': [
+            "WenQuanYi Zen Hei",   # 文泉驿正黑
+            "Noto Sans CJK SC",    # Google Noto
+            "AR PL UKai CN",       # 文鼎PL中楷
+            "AR PL UMing CN",      # 文鼎PL细上海宋
+        ]
+    }
+    
+    # 获取系统可用字体
+    available_fonts = font.families()
+    
+    # 尝试选择合适的中文字体
+    candidates = font_candidates.get(system, font_candidates['Windows'])
+    
+    for font_name in candidates:
+        if font_name in available_fonts:
+            return font_name
+    
+    # 如果没有找到，返回默认字体
+    return "TkDefaultFont"
 
 class HuaRongDaoGame:
     def __init__(self, root):
         self.root = root
         self.root.title("儿童数字华容道")
-        self.root.geometry("400x500")
-        self.root.resizable(False, False)
+        self.root.geometry("500x650")
+        self.root.resizable(True, True)
+        
+        # 获取可用的中文字体
+        self.chinese_font = get_chinese_font()
+        
+        # 字体配置 - 使用支持中文的字体
+        self.fonts = {
+            'title': (self.chinese_font, 22, "bold"),
+            'info': (self.chinese_font, 14),
+            'button': (self.chinese_font, 12, "bold"),
+            'tile': (self.chinese_font, 20, "bold"),
+            'hint': (self.chinese_font, 10)
+        }
         
         # 游戏状态
         self.board_size = 4
@@ -56,7 +109,7 @@ class HuaRongDaoGame:
         self.title_label = tk.Label(
             self.main_frame, 
             text="🎉 数字华容道 🎉", 
-            font=("Arial", 20, "bold"), 
+            font=self.fonts['title'], 
             bg=self.colors['bg'],
             fg=self.colors['text_fg']
         )
@@ -69,7 +122,7 @@ class HuaRongDaoGame:
         self.moves_label = tk.Label(
             self.info_frame, 
             text="步数: 0", 
-            font=("Arial", 14), 
+            font=self.fonts['info'], 
             bg=self.colors['bg'],
             fg=self.colors['text_fg']
         )
@@ -78,7 +131,7 @@ class HuaRongDaoGame:
         self.time_label = tk.Label(
             self.info_frame, 
             text="时间: 0:00", 
-            font=("Arial", 14), 
+            font=self.fonts['info'], 
             bg=self.colors['bg'],
             fg=self.colors['text_fg']
         )
@@ -100,7 +153,7 @@ class HuaRongDaoGame:
         self.shuffle_btn = tk.Button(
             self.btn_frame, 
             text="🔀 打乱", 
-            font=("Arial", 12, "bold"),
+            font=self.fonts['button'],
             bg=self.colors['btn_bg'],
             fg=self.colors['btn_fg'],
             activebackground=self.colors['btn_hover'],
@@ -114,7 +167,7 @@ class HuaRongDaoGame:
         self.reset_btn = tk.Button(
             self.btn_frame, 
             text="🔄 重置", 
-            font=("Arial", 12, "bold"),
+            font=self.fonts['button'],
             bg=self.colors['btn_bg'],
             fg=self.colors['btn_fg'],
             activebackground=self.colors['btn_hover'],
@@ -128,7 +181,7 @@ class HuaRongDaoGame:
         self.hint_btn = tk.Button(
             self.btn_frame, 
             text="💡 提示", 
-            font=("Arial", 12, "bold"),
+            font=self.fonts['button'],
             bg=self.colors['btn_bg'],
             fg=self.colors['btn_fg'],
             activebackground=self.colors['btn_hover'],
@@ -143,7 +196,7 @@ class HuaRongDaoGame:
         self.hint_label = tk.Label(
             self.main_frame, 
             text="点击数字移动到空白格\n目标：按1-15顺序排列", 
-            font=("Arial", 10), 
+            font=self.fonts['hint'], 
             bg=self.colors['bg'],
             fg=self.colors['text_fg'],
             justify=tk.CENTER
@@ -158,7 +211,7 @@ class HuaRongDaoGame:
                 btn = tk.Button(
                     self.board_frame,
                     text="",
-                    font=("Arial", 20, "bold"),
+                    font=self.fonts['tile'],
                     width=5,
                     height=2,
                     relief=tk.FLAT,
