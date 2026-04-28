@@ -15,38 +15,52 @@ import platform
 
 def get_chinese_font():
     """获取系统中可用的中文字体"""
-    system = platform.system()
-    
-    # 不同系统的常用中文字体列表
-    font_candidates = {
-        'Windows': [
-            "Microsoft YaHei",  # 微软雅黑
-            "SimHei",            # 黑体
-            "KaiTi",             # 楷体
-            "FangSong",          # 仿宋
-            "NSimSun",           # 新宋体
-        ],
-        'Darwin': [  # macOS
-            "PingFang SC",       # 苹方
-            "Hiragino Sans GB",  # 冬青黑体
-            "STHeiti",           # 华文黑体
-            "Arial Unicode MS",
-        ],
-        'Linux': [
-            "WenQuanYi Zen Hei",   # 文泉驿正黑
-            "Noto Sans CJK SC",    # Google Noto
-            "AR PL UKai CN",       # 文鼎PL中楷
-            "AR PL UMing CN",      # 文鼎PL细上海宋
-        ]
-    }
+    # 扩展的中文字体候选列表，包含英文名和中文名
+    font_candidates = [
+        # Windows字体
+        "Microsoft YaHei",      # 微软雅黑
+        "微软雅黑",
+        "SimHei",                # 黑体
+        "黑体",
+        "KaiTi",                 # 楷体
+        "楷体",
+        "FangSong",              # 仿宋
+        "仿宋",
+        "NSimSun",               # 新宋体
+        "新宋体",
+        "SimSun",                # 宋体
+        "宋体",
+        
+        # macOS字体
+        "PingFang SC",           # 苹方
+        "Hiragino Sans GB",      # 冬青黑体
+        "STHeiti",               # 华文黑体
+        "Arial Unicode MS",
+        "Heiti SC",              # 黑体-简
+        
+        # Linux字体
+        "WenQuanYi Zen Hei",     # 文泉驿正黑
+        "文泉驿正黑",
+        "WenQuanYi Micro Hei",   # 文泉驿微米黑
+        "文泉驿微米黑",
+        "Noto Sans CJK SC",      # Google Noto
+        "Noto Sans SC",
+        "AR PL UKai CN",         # 文鼎PL中楷
+        "AR PL UMing CN",        # 文鼎PL细上海宋
+        "Droid Sans Fallback",   # Android默认字体
+        "DejaVu Sans",           # 通用字体
+        
+        # 通用备选
+        "sans-serif",
+        "serif",
+        "monospace",
+    ]
     
     # 获取系统可用字体
     available_fonts = font.families()
     
     # 尝试选择合适的中文字体
-    candidates = font_candidates.get(system, font_candidates['Windows'])
-    
-    for font_name in candidates:
+    for font_name in font_candidates:
         if font_name in available_fonts:
             return font_name
     
@@ -108,7 +122,7 @@ class HuaRongDaoGame:
         # 标题
         self.title_label = tk.Label(
             self.main_frame, 
-            text="🎉 数字华容道 🎉", 
+            text="数字华容道", 
             font=self.fonts['title'], 
             bg=self.colors['bg'],
             fg=self.colors['text_fg']
@@ -152,7 +166,7 @@ class HuaRongDaoGame:
         
         self.shuffle_btn = tk.Button(
             self.btn_frame, 
-            text="🔀 打乱", 
+            text="打乱", 
             font=self.fonts['button'],
             bg=self.colors['btn_bg'],
             fg=self.colors['btn_fg'],
@@ -166,7 +180,7 @@ class HuaRongDaoGame:
         
         self.reset_btn = tk.Button(
             self.btn_frame, 
-            text="🔄 重置", 
+            text="重置", 
             font=self.fonts['button'],
             bg=self.colors['btn_bg'],
             fg=self.colors['btn_fg'],
@@ -180,7 +194,7 @@ class HuaRongDaoGame:
         
         self.hint_btn = tk.Button(
             self.btn_frame, 
-            text="💡 提示", 
+            text="提示", 
             font=self.fonts['button'],
             bg=self.colors['btn_bg'],
             fg=self.colors['btn_fg'],
@@ -326,7 +340,7 @@ class HuaRongDaoGame:
         minutes = elapsed // 60
         seconds = elapsed % 60
         
-        message = f"🎉 恭喜你通关！🎉\n\n"
+        message = f"恭喜你通关！\n\n"
         message += f"步数: {self.moves}\n"
         message += f"时间: {minutes}分{seconds}秒\n\n"
         message += f"你太棒了！继续加油哦！"
@@ -395,7 +409,7 @@ class HuaRongDaoGame:
         hint_numbers = [num for num in hint_numbers if num != 0]
         
         if hint_numbers:
-            hint_text = f"💡 可以移动的数字: {', '.join(map(str, hint_numbers))}\n"
+            hint_text = f"可以移动的数字: {', '.join(map(str, hint_numbers))}\n"
             hint_text += f"点击这些数字可以移动到空白格"
             messagebox.showinfo("游戏提示", hint_text)
         else:
